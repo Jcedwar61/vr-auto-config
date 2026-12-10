@@ -1,29 +1,64 @@
 # VR Auto-Config
 
-A Windows 11 tray app that sets up VR sims for the Crystal Light and Quest 3. The plan is in `docs/app-plan.md`, and it's being built one milestone at a time, each tested on the dev PC.
+A Windows 11 tray app that sets up PC VR sim racing for you. It finds your sims, routes each one to the right VR runtime, applies tested graphics presets (with a backup first), and tunes them from real frame-timing logs until they hold your headset's refresh rate.
 
-## Status
+Built for the **Pimax Crystal Light** (Pimax Play) and **Meta Quest 3** (Virtual Desktop), with an NVIDIA RTX GPU and an AMD dual-CCD X3D CPU in mind.
 
-- **Milestone 0 (done):** the app window with a read-only PC scan. It reads headsets, runtimes, sims and settings files, answers the plan's "To verify on your PC" list, and changes nothing. Reports go to `%LOCALAPPDATA%\VRAutoConfig\discovery\`.
-- **Milestone 1 (done):** the Library scanner (every fixed drive plus Steam, Epic and GOG, sorted into sims, native VR games and rated UEVR candidates), headset detection (Quest 3 part untested), backups with one-click restore and crash recovery, and the CPU setup check (fixes only when you press Fix).
-- **Milestone 2 (done):** routing for AC, iRacing and AMS2, OpenComposite per game, and AC's CM/CSP/Pure detection.
-- **Milestone 3 (done):** the Presets tab. Every sim's Balanced preset across Pimax Play's per-game file, the game's own config files and WRC's NVIDIA profile, each with a preview, Apply (backs up first, re-reads to check only the target keys changed) and Restore. Nothing is applied on its own. Routing covers all 13 sims, and ACC, rF2 and DR2 get OpenComposite like AC. The Quest 3 ADB helper is in but untested. `VRAutoConfig.exe --selftest` applies every preset to temp copies of your real config files and writes `%LOCALAPPDATA%\VRAutoConfig\selftest\report.txt`; it never writes the real files.
-- **Milestones 4 and 4b (done, untested live):** the Tune tab. It reads XRFrameTools logs (CSV, or the binary log converted with XRFrameTools' own `binlog-to-csv`), SteamVR frame timing for AMS2 and F1 25 (that file's format is a guess until a real export is checked), and GPU load from `nvidia-smi`. Budgets are 11.1/12.5/13.9 ms; GPU limits lower Render Quality in 0.05 steps then refresh, CPU limits walk the plan's CPU steps in order, and it stops when 99% of frames are 10% under budget (15% for F1 25), saving Tuned per title and headset in `%LOCALAPPDATA%\VRAutoConfig\tuned\`. Each session also runs the SteamVR power-plan guard and a placement watch (Game Bar first, then pinning, never in anti-cheat titles).
-- **Milestone 5 (done, untested live):** the UEVR tab. Find profile opens uevr-profiles.com, PCVR Central, Nexus and GitHub searches; zips are picked up from Downloads or dropped on the window, checked in quarantine (path escapes, links and programs rejected; DLLs in `plugins\` and Lua in `scripts\` wait for your OK), then installed into `%APPDATA%\UnrealVRMod\<exe name>` with a backup, never merged. UEVR runs through Chihuahua, downloaded only when you press Get Chihuahua, with its checksum kept and checked before each launch.
-- **Milestone 6 (done, 1.0.0):** tray notices at launch and after each session, update checks on click (OpenComposite, XRFrameTools, Chihuahua, UEVR), the Restore tab (one title, or everything), a text-size setting, and keyboard use throughout (Ctrl+1 to Ctrl+9 for tabs, Alt+letter for buttons, Enter on a row).
-- **1.0.1 (fixes from debugging the installed 1.0.0):** the header says "Crystal Light connected" (no USB device count) and "Quest 3 connected (via Virtual Desktop)"; the Library counts each sim once; the scan no longer lists Epic's overlay or an Unreal Engine install as games; clearer anti-cheat and UEVR update wording; background jobs are let go when done; errors go to `%LOCALAPPDATA%\VRAutoConfig\app.log`.
-- **1.0.2 (second debugging pass):** list buttons no longer stay on the wrong row (Routing could show a "Place it" button for a different sim), the V-Cache check says when the driver is installed but its service is stopped, and buttons that did nothing with no row picked now say what to pick.
-- **1.0.3 (window polish):** the same spacing on every tab, the window remembers its size and place, the headset name is coloured (green found, amber none, red both), OK/warning/problem results have the same colours everywhere, columns are sized so long paths don't squash the rest (full text in a tooltip), buttons that change something sit on the right after a divider and end in "…", and every non-obvious button has a tooltip.
-- **1.0.4 (audit fixes):** the Quest Store PIN is scrubbed from every error; crash recovery now works (session-only changes are pending until the sim closes; a partial restore stays pending and unrestored); restores wait until sims and Content Manager are closed; OpenVR-FSR, vrperfkit and other wrappers are never taken for Valve's DLL; safer preset writes (a locked file is skipped, the rest go on); a failed process check no longer ends every session; Quest over the network (Quest IP setting); Start with Windows (in the tray); one copy at a time; an app icon; the version lives only in `app\vrautoconfig\__init__.py`. See `CHECKS-FOR-JAMES.md`.
-- **1.1.0 (the rest of the plan):** GTA V R.E.A.L. mod page (milestone 5b; opt-in, story mode only without BattlEye, Legacy only, never overwrites unknown files); UEVR inject hotkey (Ctrl+Alt+U), Flat2VR Discord button, profile variants and resolution-scale tuning; Library Launch buttons with runtime/preset/VR-mod columns; tray "Get ready for…"; OpenXR implicit-layer and Pimax Play version checks in preflight; opt-in EA WRC switch to SteamVR OpenXR; AC CSP and post-processing filter advice; Quest charger reminder; re-check offer after game, driver or Pimax Play updates; scanner adds Xbox/Game Pass and Pimax Play games and rescans only changed folders. Not built: the Quest Wi-Fi/bitrate warning (Virtual Desktop writes no readable record of it).
-- **1.2.0 (quality of life):** a tray notice when a sim put applied settings back (click to re-apply yourself); session history in a new History tab (Ctrl+0); recent sims in the tray with Get ready and Launch; Open settings folder and Open backups buttons on Presets; backup size and Clean up… (restored backups over 90 days old only) on Restore; settings export/import; dark mode that follows Windows, or Light/Dark.
+**[Download the latest installer](https://github.com/Jcedwar61/vr-auto-config/releases/latest)**
 
-## Build the installer (on Windows)
+## Features
 
-Run `packaging\build.cmd`. It needs Python 3.11 or newer and Inno Setup 6 (`winget install Python.Python.3.12` and `winget install JRSoftware.InnoSetup`). It runs the tests, builds the app with PyInstaller (one-folder), then makes `dist\VRAutoConfig-Setup-<version>.exe` (1.2.0 now). The installer is per-user, so no admin prompt.
+- **PC scan:** a read-only report of headsets, OpenXR/OpenVR runtimes, API layers, sims and their settings files. It changes nothing.
+- **Library:** finds games on every fixed drive plus Steam, Epic and GOG, sorted into sims, native VR games and UEVR candidates, with Launch buttons.
+- **Routing:** picks SteamVR, Pimax OpenXR, VDXR or OpenComposite per game, and places OpenComposite where it's needed (AC, ACC, rF2, DR2).
+- **Presets:** a researched Balanced preset for every supported sim, covering Pimax Play's per-game file and the game's own config files. Each one shows a preview, backs up first and checks that only the target keys changed.
+- **Auto-tune:** reads XRFrameTools and SteamVR frame timings plus GPU load, then steps render quality or game settings up or down.
+- **CPU check:** keeps sims on the V-Cache cores of a 7950X3D-class CPU (power plan, Game Mode, Game Bar, AMD chipset driver), pinning only as a fallback.
+- **UEVR helper:** finds and safely installs UEVR profiles (zips are checked in quarantine first), with an inject hotkey (Ctrl+Alt+U).
+- **Backups and Restore:** every change is backed up. Restore one game or everything, with crash recovery.
+- **Tray:** "Get ready for…" and recent sims, notices when a game resets your settings, update checks for OpenComposite, XRFrameTools, Chihuahua and UEVR, a session History tab, and settings export/import.
+- Dark mode, adjustable text size and full keyboard use.
+
+## Supported sims
+
+Assetto Corsa, Assetto Corsa Competizione, Assetto Corsa EVO, Automobilista 2, BeamNG.drive, DiRT Rally 2.0, EA Sports WRC, F1 25, iRacing, Le Mans Ultimate, Project Motor Racing, RaceRoom Racing Experience and rFactor 2. GTA V (R.E.A.L. VR mod, story mode only) is opt-in.
+
+## Install
+
+1. Download `VRAutoConfig-Setup-<version>.exe` from [Releases](https://github.com/Jcedwar61/vr-auto-config/releases).
+2. Run it. It installs for your user only, so there's no admin prompt. The installer isn't code-signed, so Windows SmartScreen may warn: click *More info*, then *Run anyway*.
+3. The app starts in the tray. Closing the window hides it to the tray; Quit is in the tray menu.
+
+## Safety
+
+- Nothing is changed until you press Apply or Fix, and every change is backed up first.
+- Games with anti-cheat that blocks injected DLLs (for example iRacing's Easy Anti-Cheat) are never given OpenComposite or mods.
+- The Quest Store PIN, if you enter one, is kept in Windows Credential Manager and scrubbed from logs and errors.
+- Logs and reports stay on your PC in `%LOCALAPPDATA%\VRAutoConfig\`.
+
+## Build from source
+
+Needs Windows 11, Python 3.11 or newer and Inno Setup 6:
+
+```
+winget install Python.Python.3.12
+winget install JRSoftware.InnoSetup
+packaging\build.cmd
+```
+
+`build.cmd` runs the tests, builds the app with PyInstaller (one folder), then makes `dist\VRAutoConfig-Setup-<version>.exe`.
+
+To run from source: `pip install -r requirements.txt`, then `python -m vrautoconfig` from the `app` folder. Run the tests with `python -m pytest -q app\tests`.
 
 ## Layout
 
-- `app/vrautoconfig/`: the app (PySide6). `resources/discovery.ps1` is the scan.
-- `app/tests/`: tests, run by the build.
-- `packaging/`: the build script and the Inno Setup installer script.
+- `app/vrautoconfig/`: the app (PySide6). `catalog/` holds one TOML file per sim; `resources/discovery.ps1` is the PC scan.
+- `app/tests/`: the test suite.
+- `packaging/`: build script and Inno Setup installer script.
+- `docs/`: the app plan and the researched VR settings for each sim.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## License
+
+[MIT](LICENSE)
