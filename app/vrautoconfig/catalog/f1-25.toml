@@ -1,0 +1,54 @@
+name = "F1 25"
+steam_app_id = 3059520
+folder_names = ["F1 25", "F1_25"]
+exe_names = ["F1_25.exe"]
+anti_cheat = "blocked"   # EA Javelin
+runtime = "steamvr"
+# hardware_settings_config_vr.xml appears after the first VR run; the PC doesn't have it yet.
+missing_note = "F1 25 makes this file on its first VR run. Run it once in VR, then preview again."
+
+# ---- Balanced preset (settings doc, F1 25 section). EA anti-cheat: only Documents settings are edited.
+[pimax]
+render_quality = 0.75
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 72
+fov_crop = "95 degrees horizontal"
+
+[vd]
+quality = "High"
+fps = 72
+
+[files]
+vr = "{documents}/My Games/F1 25/hardwaresettings/hardware_settings_config_vr.xml"
+
+[[manual]]
+label = "Lighting and shadows Low, particles Medium, crowd Low, track detail Medium"
+value = "Low, Medium, Low, Medium"
+note = "Set in F1 25's VR graphics menu."
+
+[[settings]]
+file = "vr"
+key = "aa_quality@value"
+value = "1"
+label = "Blur fix: aa_quality 1"
+[[settings]]
+file = "vr"
+key = "aa_sharpness@value"
+value = "1"
+label = "Blur fix: aa_sharpness 1"
+[[settings]]
+file = "vr"
+key = "dynamicresolution_enabled@value"
+value = "false"
+label = "Dynamic resolution off"
+[[settings]]
+file = "vr"
+key = "ssrt@enabled"
+value = "false"
+label = "Screen space reflections off"
+[[settings]]
+file = "vr"
+key = "postprocess@motionBlur"
+value = "false"
+label = "Motion blur off"

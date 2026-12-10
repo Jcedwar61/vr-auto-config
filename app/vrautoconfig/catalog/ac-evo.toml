@@ -1,0 +1,23 @@
+name = "Assetto Corsa EVO"
+steam_app_id = 3058630
+folder_names = ["Assetto Corsa EVO", "AssettoCorsaEVO"]
+exe_names = ["AssettoCorsaEVO.exe"]
+anti_cheat = "check"
+runtime = "headset-default"
+
+# ---- Balanced preset (settings doc, AC EVO section). EVO keeps its video settings in
+# Saved Games\ACE\vr.videosettings, a binary file the app doesn't edit, so the game layer is by hand.
+[pimax]
+render_quality = 0.65
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "High"
+fps = 90
+
+[[manual]]
+label = "In-game pixel density, shadows"
+value = "100%, Low"
+note = "Set in EVO's VR video profile. Its settings file is binary, so the app doesn't edit it."

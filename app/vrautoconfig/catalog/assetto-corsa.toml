@@ -1,0 +1,230 @@
+# Assetto Corsa. Launched from Content Manager.
+name = "Assetto Corsa"
+steam_app_id = 244210
+folder_names = ["assettocorsa"]
+exe_names = ["acs.exe", "AssettoCorsa.exe"]
+anti_cheat = "none"
+runtime = "opencomposite"
+# acs.exe loads openvr_api.dll from its own folder (the AC root) first, and only
+# falls back to system/x64 (its SetDllDirectory folder) when the root has none.
+opencomposite_dir = ""
+
+# ---- Balanced preset (settings doc, Assetto Corsa section). Checked against CSP 0.2.x and Pure on the dev PC, Nov 2026.
+[pimax]
+render_quality = 0.85
+center_rendering = "off"   # CSP VRS is the only foveation
+quad_views = "off"         # no effect in AC
+smart_smoothing = false
+sharpness = 0.4
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+# AC's video.ini: Content Manager owns it, so it's written only while CM is closed.
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "CAMERA/MODE"
+value = "OPENVR"
+label = "Rendering mode: OpenVR"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "VIDEO/VSYNC"
+value = "0"
+label = "VSync off"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "VIDEO/FPS_CAP_MS"
+value = "0"
+label = "Frame limit off"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "VIDEO/AASAMPLES"
+value = "4"
+label = "MSAA 4x"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "VIDEO/ANISOTROPIC"
+value = "16"
+label = "Anisotropic filtering 16x"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "VIDEO/SHADOW_MAP_SIZE"
+value = "1024"
+label = "Shadows 1024"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "VIDEO/FULLSCREEN"
+value = "1"
+label = "Fullscreen"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "CUBEMAP/SIZE"
+value = "512"
+label = "Reflections 512"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "CUBEMAP/FACES_PER_FRAME"
+value = "2"
+label = "Reflections: two faces per frame"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "CUBEMAP/FARPLANE"
+value = "1000"
+label = "Rendering distance 1000 m"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "MIRROR/SIZE"
+value = "1024"
+label = "Mirror resolution 256×1024"
+note = "Check in CM: CM shows this as a resolution pair."
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "MIRROR/HQ"
+value = "1"
+label = "High quality mirrors"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "POST_PROCESS/ENABLED"
+value = "1"
+label = "Post-processing on"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "POST_PROCESS/FILTER"
+value = "pureVR"
+label = "PP filter: PureVR"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "POST_PROCESS/DOF"
+value = "0"
+label = "Depth of field off"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "POST_PROCESS/FXAA"
+value = "1"
+label = "FXAA on (some CSP features need it)"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "EFFECTS/MOTION_BLUR"
+value = "0"
+label = "Motion blur off"
+needs_closed = ["content manager"]
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/video.ini"
+key = "SATURATION/LEVEL"
+value = "100"
+label = "Saturation 100% (colour is set in Pure)"
+needs_closed = ["content manager"]
+
+# CSP: only the user settings in Documents\Assetto Corsa\cfg\extension. A key CSP's own
+# defaults have at your version goes into your user file, the way CSP stores changes.
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "SINGLE_PASS_STEREO_REAL/ENABLED"
+value = "1"
+label = "CSP Single Pass Stereo"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "SINGLE_PASS_STEREO_REAL/USE_SINGLE_POSTPROCESSING_PASS"
+value = "0"
+label = "Single YEBIS pass off"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "SINGLE_PASS_STEREO/USE_VRS"
+value = "1"
+label = "CSP NVIDIA VRS on (needs CSP 0.1.78+)"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "SINGLE_PASS_STEREO/VRS_PRESET"
+value = "CUSTOM"
+label = "VRS preset: Custom"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "SINGLE_PASS_STEREO/VRS_RATE"
+value = "2"
+label = "VRS rate: High performance"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "SINGLE_PASS_STEREO/VRS_AREA"
+crystal = "2"
+quest = "1"
+label = "VRS detailed area (Balanced; Wide on Quest 3)"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/vr_tweaks.ini"
+defaults = "{game}/extension/config/vr_tweaks.ini"
+key = "MASKING_STENCIL/ENABLED"
+value = "1"
+label = "Corners masking"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/extra_fx.ini"
+defaults = "{game}/extension/config/extra_fx.ini"
+key = "BASIC/ENABLED"
+value = "0"
+label = "Extra FX off (doesn't work in VR)"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/general.ini"
+defaults = "{game}/extension/config/general.ini"
+key = "OPTIMIZATIONS_CPU/HYPERTHREADING_FIX"
+value = "0"
+label = "Hyperthreading fix (Limit workers)"
+note = "CSP 0.2.7/0.2.8 preview or newer. Older CSP doesn't have the key, so it's skipped."
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/general.ini"
+defaults = "{game}/extension/config/general.ini"
+key = "OPTIMIZATIONS_GPU/OPTIMIZE_MESHES_MORE"
+value = "1"
+label = "Optimize meshes"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/general.ini"
+defaults = "{game}/extension/config/general.ini"
+key = "OPTIMIZATIONS_GPU/DEDUPLICATE_MESHES"
+value = "1"
+label = "Deduplicate meshes"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/graphics_adjustments.ini"
+defaults = "{game}/extension/config/graphics_adjustments.ini"
+key = "LODS/DRIVER_LR_FIX"
+value = "1"
+label = "Low-res drivers for other cars"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/graphics_adjustments.ini"
+defaults = "{game}/extension/config/graphics_adjustments.ini"
+key = "LODS/CARS_DISTANCE_MULT"
+value = "0.75"
+label = "LOD multiplier: cars 75%"
+[[settings]]
+file = "{documents}/Assetto Corsa/cfg/extension/graphics_adjustments.ini"
+defaults = "{game}/extension/config/graphics_adjustments.ini"
+key = "LODS/TRACK_DISTANCE_MULT"
+value = "0.8"
+label = "LOD multiplier: track 80%"
+
+# Pure: its VR key only. Pure's weather and look presets stay yours.
+[[settings]]
+file = "{game}/extension/config-ext/Pure/pure_config.ini"
+key = "PureConfig/shaders.sunblinding.VR_tweak"
+value = "true"
+label = "Pure: VR sun-blinding tweak"

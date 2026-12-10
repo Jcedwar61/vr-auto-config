@@ -1,0 +1,96 @@
+name = "Le Mans Ultimate"
+steam_app_id = 2399420
+folder_names = ["Le Mans Ultimate"]
+exe_names = ["Le Mans Ultimate.exe"]
+anti_cheat = "blocked"   # Easy Anti-Cheat: never inject or replace files
+runtime = "headset-default"
+
+# ---- Balanced preset (settings doc, LMU section). Keys read from the dev's UserData, Nov 2026.
+# Easy Anti-Cheat: only the settings files in UserData are edited, never game files or DLLs.
+[pimax]
+render_quality = 0.8
+center_rendering = "off"   # Quad Views is the foveation here
+quad_views = "balanced"    # resets when Pimax Play restarts, so it's set again before each launch
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+settings = "{game}/UserData/player/Settings.JSON"
+dx11 = "{game}/UserData/Config_DX11.ini"
+
+[[manual]]
+label = "Mirrors: virtual only"
+value = "Virtual only"
+note = "Set in LMU's display menu."
+[[manual]]
+label = "Special effects Medium"
+value = "Medium"
+note = "Not in LMU's settings files; set it in the game."
+
+[[settings]]
+file = "settings"
+key = "Graphic Options/Max Framerate"
+value = 87.0
+label = "FPS limit 87 (3 under 90Hz)"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Track Detail"
+value = 2
+label = "Circuit detail High"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Texture Detail"
+value = 2
+label = "Texture detail High"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Player Detail"
+value = 2
+label = "Player detail High"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Shadows"
+value = 2
+label = "Shadows Medium"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Shadow Blur"
+value = 2
+label = "Shadow blur Optimal"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Environment Reflections"
+value = 1
+label = "Reflections Low"
+note = "LMU's file lists four levels without saying where 0 starts; check it shows Low in game."
+[[settings]]
+file = "settings"
+key = "Graphic Options/Max Visible Vehicles"
+value = 20
+label = "Visible vehicles 20"
+[[settings]]
+file = "settings"
+key = "Graphic Options/Lookahead Angle"
+value = 0.0
+label = "Look ahead 0%"
+[[settings]]
+file = "dx11"
+key = "COMPONENTS/MSAA"
+value = "4"
+label = "MSAA 4x"
+note = "rF2-engine value, check it shows 4x in game."
+[[settings]]
+file = "dx11"
+key = "COMPONENTS/VSyncMode"
+value = "0"
+label = "VSync off"
+[[settings]]
+file = "dx11"
+key = "COMPONENTS/EPostProcessingSettings"
+value = "1"
+label = "Post effects Low"

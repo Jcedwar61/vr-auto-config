@@ -1,0 +1,60 @@
+name = "DiRT Rally 2.0"
+steam_app_id = 690790
+folder_names = ["DiRT Rally 2.0"]
+exe_names = ["dirtrally2.exe"]
+anti_cheat = "none"
+runtime = "opencomposite"
+# dirtrally2.exe loads openvr_api.dll from the game root.
+opencomposite_dir = ""
+
+# ---- Balanced preset (settings doc, DR2 section). Keys read from the dev's hardwaresettings, Nov 2026.
+# The motion_platform UDP lines in these files are telemetry and are never touched.
+[pimax]
+render_quality = 0.85
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+vr = "{documents}/My Games/DiRT Rally 2.0/hardwaresettings/hardware_settings_config_vr.xml"
+monitor = "{documents}/My Games/DiRT Rally 2.0/hardwaresettings/hardware_settings_config.xml"
+
+[[manual]]
+label = "Preset High, anti-aliasing CMAA"
+value = "High, CMAA"
+note = "Set in DR2's graphics menu in VR."
+
+[[settings]]
+file = "vr"
+key = "resolution@multisampling"
+value = "off"
+label = "Multisampling off"
+[[settings]]
+file = "vr"
+key = "dynamic_ambient_occ@enabled"
+value = "false"
+label = "Ambient occlusion off"
+[[settings]]
+file = "vr"
+key = "screenspace_reflections@enabled"
+value = "false"
+label = "Screen space reflections off"
+[[settings]]
+file = "vr"
+key = "ground_cover@clutter"
+value = "false"
+label = "Ground cover Low"
+[[settings]]
+file = "vr"
+key = "shaders@low_quality"
+value = "false"
+label = "Shader detail High"
+[[settings]]
+file = "monitor"
+key = "resolution@fullscreen"
+value = "0"
+label = "Monitor window: windowed (fullscreen can hurt VR)"

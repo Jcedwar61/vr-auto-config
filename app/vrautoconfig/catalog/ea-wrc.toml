@@ -1,0 +1,82 @@
+name = "EA Sports WRC"
+steam_app_id = 1849250
+folder_names = ["EA SPORTS WRC", "WRC"]
+exe_names = ["WRC.exe"]
+anti_cheat = "blocked"   # EA Javelin
+runtime = "headset-default"
+
+# ---- Balanced preset (settings doc, EA WRC section). EA anti-cheat: only the user
+# settings file in LOCALAPPDATA is edited. Keys read from the dev's GameUserSettings.ini, Nov 2026.
+# WRC's detail levels (shadows, crowd, trees...) live in its save profile, which the app never edits.
+[pimax]
+render_quality = 0.85
+center_rendering = "off"   # WRC's own foveation does the job
+quad_views = "off"
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 80
+
+[files]
+gus = "{localappdata}/WRC/Saved/Config/WindowsNoEditor/GameUserSettings.ini"
+
+[[manual]]
+label = "Shadows, particles, weather, crowd, ground cover, trees, track"
+value = "Medium, Medium, High, Medium, Medium, High, Medium"
+note = "WRC keeps these in its save profile, so set them in WRC's VR graphics menu."
+[[manual]]
+label = "VD Streaming tab"
+value = "Adaptive Quantization off, 2-Pass Encoding on"
+note = "Quest 3 only. Untested."
+
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRUpscalerMode"
+value = "1"
+label = "VR upscaler: DLSS"
+note = "1 is the upscaler WRC had picked; check it reads DLSS."
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRUpscalerAutoQuality"
+value = "False"
+label = "VR upscaler quality: not automatic"
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRUpscalerQuality"
+value = "2"
+label = "VR upscaler: Quality"
+note = "Check it reads Quality in game."
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRFixedFoveationLevel"
+value = "2"
+label = "Foveated rendering strength 2"
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRAnisotropic"
+value = "3"
+label = "Anisotropic filtering 8x"
+note = "Check it reads 8x in game."
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/bVRMotionBlurEnabled"
+value = "False"
+label = "Motion blur off in VR"
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRGameResolutionSizeX"
+value = "1280"
+label = "Monitor output 1280 wide"
+[[settings]]
+file = "gus"
+key = "/Script/WRC.WRCGameUserSettings/VRGameResolutionSizeY"
+value = "720"
+label = "Monitor output 720 high"
+
+# Layer 3: WRC is the one title with its own NVIDIA profile (settings doc, EA WRC section).
+[nvidia]
+profile = "EA SPORTS WRC"
+exe = "wrc.exe"

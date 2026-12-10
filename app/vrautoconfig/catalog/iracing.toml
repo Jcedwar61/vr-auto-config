@@ -1,0 +1,86 @@
+name = "iRacing"
+steam_app_id = 266410
+folder_names = ["iRacing"]
+exe_names = ["iRacingSim64DX11.exe", "iRacingUI.exe"]
+anti_cheat = "blocked"   # Easy Anti-Cheat found on the dev PC
+runtime = "headset-default"
+missing_note = "iRacing makes this file on its first run in OpenXR mode. Pick OpenXR in iRacing, run it once, then preview again."
+
+# ---- Balanced preset (settings doc, iRacing section). Easy Anti-Cheat: only Documents\iRacing
+# settings are edited. app.ini is never touched (it holds the telemetry keys).
+# In OpenXR mode iRacing keeps its graphics in rendererDX11OpenXR.ini, which it makes on the
+# first OpenXR run. Keys below were read from the dev's rendererDX11.ini, which has the same layout.
+[pimax]
+render_quality = 0.85
+center_rendering = "off"   # iRacing does its own foveation
+quad_views = "off"
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+xr = "{documents}/iRacing/rendererDX11OpenXR.ini"
+
+[[manual]]
+label = "Foveated: resolution to keep 35%, inset size 40%"
+value = "35%, 40%"
+note = "Set in iRacing's VR options; the key names aren't confirmed yet."
+[[manual]]
+label = "Monitor resolution, screen space reflections, dynamic LOD"
+value = "1024x720, Off, Off"
+note = "Set in iRacing's graphics options."
+
+[[settings]]
+file = "xr"
+key = "Graphics Options/AntiAliasMethod"
+value = "1"
+label = "Anti-aliasing: MSAA"
+[[settings]]
+file = "xr"
+key = "Graphics Options/MSAASamples"
+value = "4"
+label = "MSAA 4x"
+[[settings]]
+file = "xr"
+key = "Graphics Options/ShaderQuality"
+value = "2"
+label = "Shader quality High"
+[[settings]]
+file = "xr"
+key = "Graphics Options/ShadowMapType"
+value = "1"
+label = "Shadow maps on (basic)"
+[[settings]]
+file = "xr"
+key = "Graphics Options/AllowTSOSelfShadows"
+value = "0"
+label = "Self shadows off"
+[[settings]]
+file = "xr"
+key = "Graphics Options/DynamicShadowMaps"
+value = "0"
+label = "Dynamic shadows off"
+[[settings]]
+file = "xr"
+key = "Graphics Options/DNSMEnable"
+value = "0"
+label = "Night shadows off"
+[[settings]]
+file = "xr"
+key = "Graphics Options/VirtualMirrors"
+value = "1"
+label = "Virtual mirror"
+[[settings]]
+file = "xr"
+key = "Graphics Options/CarPaint2048x2048"
+value = "1"
+label = "2048 car textures"
+[[settings]]
+file = "xr"
+key = "Graphics Options/VRMode"
+value = "2"
+label = "VR mode: foveated with MVP (restart iRacing after)"

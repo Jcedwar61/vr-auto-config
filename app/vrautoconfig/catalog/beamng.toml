@@ -1,0 +1,45 @@
+name = "BeamNG.drive"
+steam_app_id = 284160
+folder_names = ["BeamNG.drive"]
+exe_names = ["BeamNG.drive.x64.exe", "BeamNG.drive.exe"]
+anti_cheat = "none"
+runtime = "headset-default"
+missing_note = "BeamNG makes this file on its first run. Start it once, then preview again."
+
+# ---- Balanced preset (settings doc, BeamNG section). BeamNG keeps its settings in
+# LOCALAPPDATA\BeamNG\BeamNG.drive\current\settings\settings.json, made on the first run.
+# The PC has no user folder yet, so these keys come from BeamNG's own settings\defaults.json.
+[pimax]
+render_quality = 0.75
+smart_smoothing = true    # BeamNG's VR guide says keep reprojection on
+sharpness = 0.25
+refresh_hz = 72
+
+[vd]
+quality = "High"
+fps = 90
+ssw = "Automatic"
+
+[files]
+settings = "{localappdata}/BeamNG/BeamNG.drive/current/settings/settings.json"
+
+[[manual]]
+label = "Renderer DirectX 12 or Vulkan, VR on, reflections Low, FSR 3, traffic Few"
+value = "DX12/Vulkan, On, Low, FSR 3, Few"
+note = "Set in Options > Display and Graphics."
+
+[[settings]]
+file = "settings"
+key = "openXRwindowViewMode"
+value = 0
+label = "VR window view: Empty (fastest)"
+[[settings]]
+file = "settings"
+key = "GraphicLightingQuality"
+value = "Low"
+label = "Lighting Low"
+[[settings]]
+file = "settings"
+key = "GraphicShadowsQuality"
+value = "Low"
+label = "Shadows Low"

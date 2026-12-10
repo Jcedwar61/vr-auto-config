@@ -1,0 +1,60 @@
+name = "rFactor 2"
+steam_app_id = 365960
+folder_names = ["rFactor 2"]
+exe_names = ["rFactor2.exe"]
+anti_cheat = "none"
+runtime = "opencomposite"
+# rFactor2.exe lives in Bin64 and loads openvr_api.dll from there first.
+opencomposite_dir = "Bin64"
+
+# ---- Balanced preset (settings doc, rFactor 2 section: estimates carried over from LMU).
+[pimax]
+render_quality = 0.8
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+player = "{game}/UserData/player/player.JSON"
+dx11 = "{game}/UserData/Config_DX11_VR.ini"
+
+[[manual]]
+label = "Mirrors: virtual only"
+value = "Virtual only"
+note = "Set in rF2's display menu."
+
+[[settings]]
+file = "player"
+key = "Graphic Options/Max Framerate"
+value = 87.0
+label = "FPS limit 87 (3 under 90Hz)"
+[[settings]]
+file = "player"
+key = "Graphic Options/Shadows"
+value = 2
+label = "Shadows Medium"
+[[settings]]
+file = "player"
+key = "Graphic Options/Environment Reflections"
+value = 1
+label = "Reflections Low (0 is Off in rF2)"
+[[settings]]
+file = "player"
+key = "Graphic Options/Max Visible Vehicles"
+value = 20
+label = "Visible vehicles 20"
+[[settings]]
+file = "dx11"
+key = "COMPONENTS/MSAA"
+value = "4"
+label = "MSAA 4x"
+note = "Check it shows 4x in game."
+[[settings]]
+file = "dx11"
+key = "COMPONENTS/EPostProcessingSettings"
+value = "1"
+label = "Post effects Low"

@@ -1,0 +1,47 @@
+name = "RaceRoom Racing Experience"
+steam_app_id = 211500
+folder_names = ["raceroom racing experience"]
+exe_names = ["RRRE64.exe", "RRRE.exe"]
+anti_cheat = "check"
+runtime = "headset-default"
+
+# ---- Balanced preset (settings doc, RaceRoom section). Keys read from the dev's graphics_options.xml, Nov 2026.
+[pimax]
+render_quality = 0.67
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+gfx = "{documents}/My Games/SimBin/RaceRoom Racing Experience/UserData/graphics_options.xml"
+
+[[manual]]
+label = "Shadows Medium"
+value = "Medium"
+note = "RaceRoom splits shadows over several keys; set it in the game."
+
+[[settings]]
+file = "gfx"
+key = "multiSampleLevel"
+value = "8"
+label = "MSAA 8x"
+[[settings]]
+file = "gfx"
+key = "rearViewMirrorQuality"
+value = "1"
+label = "Mirrors Medium"
+note = "Check it reads Medium in game."
+[[settings]]
+file = "gfx"
+key = "enableBloom"
+value = "true"
+label = "Bloom on"
+[[settings]]
+file = "gfx"
+key = "enableVSync"
+value = "false"
+label = "VSync off (the headset paces frames)"

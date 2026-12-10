@@ -1,0 +1,30 @@
+name = "Project Motor Racing"
+steam_app_id = 299970   # from appmanifest_299970.acf on the PC
+folder_names = ["Project Motor Racing", "ProjectMotorRacing"]
+exe_names = ["ProjectMotorRacing.exe", "PMR.exe"]
+anti_cheat = "check"
+runtime = "steamvr"
+
+# ---- Balanced preset (settings doc, PMR section). Crystal Light only: VDXR doesn't work with PMR yet.
+[pimax]
+render_quality = 0.75
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 72
+
+[files]
+game = "{documents}/My Games/ProjectMotorRacing/game.xml"
+
+[[manual]]
+label = "Steam launch option"
+value = "-vr"
+note = "Add -vr in Steam: right-click PMR > Properties > Launch options. The app doesn't edit Steam's files."
+
+# The settings doc says to add this line below <game>. It's the one line the app adds to a file.
+[[settings]]
+file = "game"
+key = "vr@enabled"
+value = "true"
+create = '<vr enabled="true" overlayHeadLocked="false"/>'
+create_after = "<game>"
+label = "VR on in game.xml"

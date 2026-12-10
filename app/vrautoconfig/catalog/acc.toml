@@ -1,0 +1,109 @@
+name = "Assetto Corsa Competizione"
+steam_app_id = 805550
+folder_names = ["Assetto Corsa Competizione"]
+exe_names = ["AC2-Win64-Shipping.exe"]
+anti_cheat = "none"
+runtime = "opencomposite"
+# UE4 loads openvr_api.dll from the engine's OpenVR plugin folder, not the exe's folder.
+opencomposite_dir = "Engine/Binaries/ThirdParty/OpenVR/OpenVRv1_5_17/Win64"
+
+# ---- Balanced preset (settings doc, ACC section). Keys read from the dev's menuSettings.json, Nov 2026.
+[pimax]
+render_quality = 0.85
+quad_views = "off"         # Quad Views support in ACC is disputed
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+menu = "{documents}/Assetto Corsa Competizione/Config/menuSettings.json"
+
+[[manual]]
+label = "Spectator screen off (vrSettings.json)"
+value = "Off"
+note = "The file's number for Off isn't confirmed yet, so set it in ACC's VR menu."
+[[manual]]
+label = "Mirror frame rate"
+value = "30 fps"
+note = "The file's number for 30 fps isn't confirmed yet, so set it in ACC's video menu."
+
+# ACC keeps the menu values in graphicOptions and the Custom preset in customGraphicOptions.
+[[settings]]
+file = "menu"
+key = "graphicOptions/pixelDensity"
+value = 1.0
+label = "VR pixel density 100%"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/pixelDensity"
+value = 1.0
+label = "VR pixel density 100% (Custom preset)"
+[[settings]]
+file = "menu"
+key = "graphicOptions/isAATemporal"
+value = true
+label = "Anti-aliasing: TAA"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/isAATemporal"
+value = true
+label = "Anti-aliasing: TAA (Custom preset)"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/viewDistanceQuality"
+value = 1
+label = "View distance Medium"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/shadowQuality"
+value = 1
+label = "Shadows Medium"
+[[settings]]
+file = "menu"
+key = "graphicOptions/volumetricFog"
+value = 0
+label = "Volumetric fog off"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/volumetricFog"
+value = 0
+label = "Volumetric fog off (Custom preset)"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/postProcessQuality"
+value = 0
+label = "Post processing Low"
+[[settings]]
+file = "menu"
+key = "graphicOptions/materialsQuality"
+value = 2
+label = "Materials High"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/materialsQuality"
+value = 2
+label = "Materials High (Custom preset)"
+[[settings]]
+file = "menu"
+key = "graphicOptions/mirrorQualityLevel"
+value = 0
+label = "Mirror quality Low"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/mirrorQualityLevel"
+value = 0
+label = "Mirror quality Low (Custom preset)"
+[[settings]]
+file = "menu"
+key = "graphicOptions/maxCarsVisible"
+value = 15
+label = "Visible cars 15"
+[[settings]]
+file = "menu"
+key = "customGraphicOptions/maxCarsVisible"
+value = 15
+label = "Visible cars 15 (Custom preset)"

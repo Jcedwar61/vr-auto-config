@@ -1,0 +1,71 @@
+name = "Automobilista 2"
+steam_app_id = 1066890
+folder_names = ["Automobilista 2"]
+exe_names = ["AMS2AVX.exe", "AMS2.exe"]
+anti_cheat = "none"
+runtime = "steamvr"
+
+# ---- Balanced preset (settings doc, AMS2 section). Keys read from the dev's graphicsconfigdx11.xml, Nov 2026.
+[pimax]
+render_quality = 0.85
+smart_smoothing = false
+sharpness = 0.25
+refresh_hz = 90
+
+[vd]
+quality = "Ultra"
+fps = 90
+
+[files]
+gfx = "{documents}/Automobilista 2/graphicsconfigdx11.xml"
+
+[[manual]]
+label = "SteamVR render resolution 100%"
+value = "100%"
+note = "Set in SteamVR's video settings for AMS2."
+[[manual]]
+label = "Grass detail off, exposure compensation 0.6"
+value = "Off, 0.6"
+note = "Not in the graphics file; set them in the game."
+[[manual]]
+label = "Texture filtering 16x"
+value = "16x"
+note = "The file's number for 16x isn't confirmed yet; set it in the game."
+
+[[settings]]
+file = "gfx"
+key = "prop[name=AntiAlias]@antialias"
+value = "2"
+label = "MSAA Medium"
+note = "Don't use High with Pimax foveated rendering on."
+[[settings]]
+file = "gfx"
+key = "prop[name=Vsync]@vsync"
+value = "0"
+label = "VSync off (the headset paces frames)"
+[[settings]]
+file = "gfx"
+key = "prop[name=EnvmapDetailLevel]@envmapdetaillevel"
+value = "2"
+label = "Track reflections Medium"
+[[settings]]
+file = "gfx"
+key = "prop[name=EnvmapReflectionDetailLevel]@envmapreflectiondetaillevel"
+value = "2"
+label = "Vehicle reflections Medium"
+[[settings]]
+file = "gfx"
+key = "prop[name=MirrorEnhanced]@mirrorenhanced"
+value = "0"
+label = "Enhanced mirrors off"
+[[settings]]
+file = "gfx"
+key = "prop[name=ParticlesDetailLevel]@particlesdetaillevel"
+value = "1"
+label = "Particle density Low"
+[[settings]]
+file = "gfx"
+key = "prop[name=EffectsDetailLevel]@effectsdetaillevel"
+value = "3"
+label = "Particle detail High"
+note = "Which in-game slider this is isn't confirmed; check in game."
